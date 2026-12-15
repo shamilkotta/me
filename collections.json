@@ -4,156 +4,344 @@
     "title": "React micro-interaction & transition components",
     "url": "https://amicro.vercel.app/",
     "type": "website",
-    "tags": ["react", "animation", "micro-interactions", "motion"],
-    "createdAt": "2026-07-19T10:00:00.000Z"
+    "tags": [
+      "react",
+      "animation",
+      "micro-interactions",
+      "motion"
+    ],
+    "createdAt": "2026-07-19T10:00:00.000Z",
+    "image": null
   },
   {
     "id": "detail",
     "title": "Curated UI details & interface patterns",
     "url": "https://detail.design/",
     "type": "website",
-    "tags": ["design", "ui", "patterns", "accessibility"],
-    "createdAt": "2026-07-19T14:30:00.000Z"
+    "tags": [
+      "design",
+      "ui",
+      "patterns",
+      "accessibility"
+    ],
+    "createdAt": "2026-07-19T14:30:00.000Z",
+    "image": {
+      "url": "https://detail.design/og.png",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "nan",
     "title": "Deep dives cs & web internals",
     "url": "https://www.nan.fyi",
     "type": "website",
-    "tags": ["fundamentals", "web", "learn", "tutorials"],
-    "createdAt": "2026-07-21T05:06:00.000Z"
+    "tags": [
+      "fundamentals",
+      "web",
+      "learn",
+      "tutorials"
+    ],
+    "createdAt": "2026-07-21T05:06:00.000Z",
+    "image": {
+      "url": "https://nan.fyi/assets/opengraph-image-E-xvma_5.png",
+      "width": 2400,
+      "height": 1260
+    }
   },
   {
     "id": "animation-vocabulary",
     "title": "UI animation vocabulary & reference glossary",
     "url": "https://animations.dev/vocabulary",
     "type": "website",
-    "tags": ["animation", "motion", "ui", "reference", "vocabulary"],
-    "createdAt": "2026-07-22T17:04:00.000Z"
+    "tags": [
+      "animation",
+      "motion",
+      "ui",
+      "reference",
+      "vocabulary"
+    ],
+    "createdAt": "2026-07-22T17:04:00.000Z",
+    "image": {
+      "url": "https://animations.dev/api/og?title=Vocabulary",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "coss-ui",
     "title": "React component library on Base UI",
     "url": "https://coss.com/ui",
     "type": "library",
-    "tags": ["react", "components", "base-ui", "accessibility"],
-    "createdAt": "2026-07-23T14:09:00.000Z"
+    "tags": [
+      "react",
+      "components",
+      "base-ui",
+      "accessibility"
+    ],
+    "createdAt": "2026-07-23T14:09:00.000Z",
+    "image": {
+      "url": "https://coss.com/ui/opengraph-image.png?opengraph-image.1ugkjktwqlc9_.png",
+      "width": 2400,
+      "height": 1260
+    }
   },
   {
     "id": "aicodingdictionary",
     "title": "AI agent & coding vocabulary in plain English",
     "url": "https://aicodingdictionary.com",
     "type": "website",
-    "tags": ["ai", "agents", "reference", "vocabulary"],
-    "createdAt": "2026-07-29T02:42:00.000Z"
+    "tags": [
+      "ai",
+      "agents",
+      "reference",
+      "vocabulary"
+    ],
+    "createdAt": "2026-07-29T02:42:00.000Z",
+    "image": {
+      "url": "https://www.aicodingdictionary.com/opengraph-image.jpg?opengraph-image.2xitcnvb2imvj.jpg",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "evilcharts",
     "title": "Handcrafted animated chart components for React",
     "url": "https://evilcharts.com",
     "type": "library",
-    "tags": ["react", "charts", "animation", "data-visualization"],
-    "createdAt": "2026-07-29T02:46:00.000Z"
+    "tags": [
+      "react",
+      "charts",
+      "animation",
+      "data-visualization"
+    ],
+    "createdAt": "2026-07-29T02:46:00.000Z",
+    "image": {
+      "url": "https://evilcharts.com/og/og-image.png",
+      "width": 4096,
+      "height": 2161
+    }
   },
   {
     "id": "recent",
     "title": "Daily curated design, websites & tools",
     "url": "https://recent.design",
     "type": "website",
-    "tags": ["inspiration", "web design", "gallery", "ui"],
-    "createdAt": "2026-08-19T00:51:00.000Z"
+    "tags": [
+      "inspiration",
+      "web design",
+      "gallery",
+      "ui"
+    ],
+    "createdAt": "2026-08-19T00:51:00.000Z",
+    "image": {
+      "url": "https://recent.design/og.png",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "threeui",
     "title": "Procedural Three.js web design templates",
     "url": "https://threeui.com",
     "type": "library",
-    "tags": ["three.js", "web design", "templates", "agents", "motion", "ui"],
-    "createdAt": "2026-08-23T06:37:00.000Z"
+    "tags": [
+      "three.js",
+      "web design",
+      "templates",
+      "agents",
+      "motion",
+      "ui"
+    ],
+    "createdAt": "2026-08-23T06:37:00.000Z",
+    "image": {
+      "url": "https://threeui.com/social/threeui-living-world-prompts.jpg",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "designeer",
     "title": "Curated design tools, components & inspiration",
     "url": "https://designeer.xyz",
     "type": "website",
-    "tags": ["design", "inspiration", "tools", "gallery", "ui"],
-    "createdAt": "2026-09-28T03:50:00.000Z"
+    "tags": [
+      "design",
+      "inspiration",
+      "tools",
+      "gallery",
+      "ui"
+    ],
+    "createdAt": "2026-09-28T03:50:00.000Z",
+    "image": {
+      "url": "https://designeer.xyz/og_image.png",
+      "width": 1210,
+      "height": 630
+    }
   },
   {
     "id": "tailark",
     "title": "Shadcn blocks & pages for marketing sites",
     "url": "https://tailark.com",
     "type": "library",
-    "tags": ["shadcn", "react", "marketing", "blocks", "next.js"],
-    "createdAt": "2026-09-28T04:17:00.000Z"
+    "tags": [
+      "shadcn",
+      "react",
+      "marketing",
+      "blocks",
+      "next.js"
+    ],
+    "createdAt": "2026-09-28T04:17:00.000Z",
+    "image": {
+      "url": "https://tailark.com/opengraph-image.png",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "designengineer-tools",
     "title": "Curated tools for design engineers",
     "url": "https://designengineer.tools",
     "type": "website",
-    "tags": ["design", "tools", "inspiration", "resources"],
-    "createdAt": "2026-09-30T10:14:00.000Z"
+    "tags": [
+      "design",
+      "tools",
+      "inspiration",
+      "resources"
+    ],
+    "createdAt": "2026-09-30T10:14:00.000Z",
+    "image": null
+  },
+  {
+    "id": "vibrant",
+    "title": "Curated websites, sections, launch videos & UI shots",
+    "url": "https://vibrant.design",
+    "type": "website",
+    "tags": [
+      "inspiration",
+      "web design",
+      "gallery",
+      "ui"
+    ],
+    "createdAt": "2026-12-15T10:15:00.000Z",
+    "image": {
+      "url": "https://vibrant.design/banner.jpg",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "placeholder",
     "title": "Place Holder data start here",
-    "tags": ["placeholder"],
+    "tags": [
+      "placeholder"
+    ],
     "type": "component",
-    "createdAt": "2026-07-19T14:30:00.000Z"
+    "createdAt": "2026-07-19T14:30:00.000Z",
+    "image": null
   },
   {
     "id": "glass-card",
     "title": "Glass morphism card",
     "type": "design",
-    "tags": ["glass", "card", "css"],
-    "createdAt": "2026-07-02T19:30:00.000Z"
+    "tags": [
+      "glass",
+      "card",
+      "css"
+    ],
+    "createdAt": "2026-07-02T19:30:00.000Z",
+    "image": null
   },
   {
     "id": "are-na",
     "title": "Are.na",
     "url": "https://www.are.na",
     "type": "website",
-    "tags": ["inspiration", "bookmarking", "visual"],
-    "createdAt": "2026-06-29T15:20:00.000Z"
+    "tags": [
+      "inspiration",
+      "bookmarking",
+      "visual"
+    ],
+    "createdAt": "2026-06-29T15:20:00.000Z",
+    "image": {
+      "url": "https://www.are.na/og-image.png",
+      "width": 1200,
+      "height": 1200
+    }
   },
   {
     "id": "color-blend",
     "title": "color blend",
     "type": "image",
     "imageUrl": "https://images.unsplash.com/photo-1557683316-973673baf926?w=800",
-    "tags": ["gradient", "vivid"],
-    "createdAt": "2026-06-27T09:00:00.000Z"
+    "tags": [
+      "gradient",
+      "vivid"
+    ],
+    "createdAt": "2026-06-27T09:00:00.000Z",
+    "image": {
+      "url": "https://images.unsplash.com/photo-1557683316-973673baf926?w=800",
+      "width": 800,
+      "height": 560
+    }
   },
   {
     "id": "minimal-nav",
     "title": "Minimal sticky nav",
     "type": "component",
-    "tags": ["navigation", "sticky", "minimal"],
-    "createdAt": "2026-06-22T14:00:00.000Z"
+    "tags": [
+      "navigation",
+      "sticky",
+      "minimal"
+    ],
+    "createdAt": "2026-06-22T14:00:00.000Z",
+    "image": null
   },
   {
     "id": "godly",
     "title": "Godly",
     "url": "https://godly.website",
     "type": "website",
-    "tags": ["inspiration", "web-design", "gallery"],
-    "createdAt": "2026-06-21T10:20:00.000Z"
+    "tags": [
+      "inspiration",
+      "web-design",
+      "gallery"
+    ],
+    "createdAt": "2026-06-21T10:20:00.000Z",
+    "image": {
+      "url": "https://recent.design/og.png",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "mobbin",
     "title": "Mobbin",
     "url": "https://mobbin.com",
     "type": "website",
-    "tags": ["mobile", "ui", "patterns"],
-    "createdAt": "2026-06-20T08:15:00.000Z"
+    "tags": [
+      "mobile",
+      "ui",
+      "patterns"
+    ],
+    "createdAt": "2026-06-20T08:15:00.000Z",
+    "image": {
+      "url": "https://mobbin.com/mobbin-marketing-pages/images/og/mobbin.png",
+      "width": 1200,
+      "height": 630
+    }
   },
   {
     "id": "siteinspire",
     "title": "SiteInspire",
     "url": "https://www.siteinspire.com",
     "type": "website",
-    "tags": ["inspiration", "web-design", "curated"],
-    "createdAt": "2026-06-12T14:25:00.000Z"
+    "tags": [
+      "inspiration",
+      "web-design",
+      "curated"
+    ],
+    "createdAt": "2026-06-12T14:25:00.000Z",
+    "image": null
   }
 ]

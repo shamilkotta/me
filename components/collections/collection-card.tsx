@@ -1,18 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useState, type MouseEvent, type ReactNode } from "react";
 import { Copy, Download } from "lucide-react";
 
-import { isImageOnlyItem, type CollectionItem } from "@/lib/collections";
-import {
-  collectionImageSrc,
-  fetchOgImageForItem,
-  getCachedOgImage,
-  resolveItemImageUrl,
-  shouldFetchOgImage,
-} from "@/lib/collections-media";
-
-const imageSizeCache = new Map<string, { width: number; height: number }>();
+import { isImageOnlyItem, type CollectionImage, type CollectionItem } from "@/lib/collections";
+import { collectionImageSrc } from "@/lib/collections-media";
 
 type CollectionCardProps = {
   item: CollectionItem;
@@ -192,211 +184,55 @@ function CollectionCardShell({
   );
 }
 
-function shouldRenderImageCard(item: CollectionItem) {
-  return Boolean(resolveItemImageUrl(item) || shouldFetchOgImage(item));
-}
+function ImageCard({
+  item,
+  image,
+  cardRef,
+  onActivate,
+}: CollectionCardProps & { image: CollectionImage }) {
+  const src = collectionImageSrc(image.url);
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">("loading");
 
-function useInViewport() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const [inView, setInView] = useState(false);
-
-  const ref = useCallback(
-    (element: Element | null) => {
-      observerRef.current?.disconnect();
-      observerRef.current = null;
-
-      if (!element || inView) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setInView(true);
-            observer.disconnect();
-          }
-        },
-        { rootMargin: "500px 0px" },
-      );
-
-      observer.observe(element);
-      observerRef.current = observer;
-    },
-    [inView],
-  );
-
-  useEffect(() => {
-    return () => observerRef.current?.disconnect();
+  const imageRef = useCallback((element: HTMLImageElement | null) => {
+    if (element?.complete && element.naturalWidth > 0) setStatus("loaded");
   }, []);
 
-  return { ref, inView };
-}
-
-function initialCollectionImage(item: CollectionItem) {
-  const resolved = resolveItemImageUrl(item);
-  if (resolved) return { imageUrl: resolved, loading: false };
-
-  const cachedOg = item.url ? getCachedOgImage(item.url) : undefined;
-  if (cachedOg !== undefined) return { imageUrl: cachedOg, loading: false };
-
-  return {
-    imageUrl: null,
-    loading: shouldFetchOgImage(item),
-  };
-}
-
-function useCollectionImage(item: CollectionItem, enabled: boolean) {
-  const [state, setState] = useState(() => initialCollectionImage(item));
-
-  useEffect(() => {
-    if (!enabled) return;
-
-    const resolved = resolveItemImageUrl(item);
-    if (resolved) {
-      setState({ imageUrl: resolved, loading: false });
-      return;
-    }
-
-    if (!shouldFetchOgImage(item)) {
-      setState({ imageUrl: null, loading: false });
-      return;
-    }
-
-    const cachedOg = item.url ? getCachedOgImage(item.url) : undefined;
-    if (cachedOg !== undefined) {
-      setState({ imageUrl: cachedOg, loading: false });
-      return;
-    }
-
-    let cancelled = false;
-    setState((current) => ({ ...current, loading: true }));
-
-    fetchOgImageForItem(item.url!)
-      .then((ogImage) => {
-        if (!cancelled) setState({ imageUrl: ogImage, loading: false });
-      })
-      .catch(() => {
-        if (!cancelled) setState({ imageUrl: null, loading: false });
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled, item.id, item.url, item.imageUrl, item.type]);
-
-  return {
-    imageUrl: state.imageUrl ? collectionImageSrc(state.imageUrl) : null,
-    loading: enabled && state.loading && !state.imageUrl,
-  };
-}
-
-function useImageSize(src: string | null) {
-  const [size, setSize] = useState<{ width: number; height: number } | null>(() =>
-    src ? (imageSizeCache.get(src) ?? null) : null,
-  );
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    if (!src) {
-      setSize(null);
-      setFailed(false);
-      return;
-    }
-
-    const cached = imageSizeCache.get(src);
-    if (cached) {
-      setSize(cached);
-      setFailed(false);
-      return;
-    }
-
-    let cancelled = false;
-    setSize(null);
-    setFailed(false);
-
-    const imageSrc = src;
-    const image = new window.Image();
-
-    function commit() {
-      if (cancelled || !image.naturalWidth || !image.naturalHeight) return;
-      const nextSize = { width: image.naturalWidth, height: image.naturalHeight };
-      imageSizeCache.set(imageSrc, nextSize);
-      setSize(nextSize);
-    }
-
-    function fail() {
-      if (!cancelled) setFailed(true);
-    }
-
-    image.addEventListener("load", commit);
-    image.addEventListener("error", fail);
-    image.src = imageSrc;
-
-    if (image.complete) commit();
-
-    return () => {
-      cancelled = true;
-      image.removeEventListener("load", commit);
-      image.removeEventListener("error", fail);
-    };
-  }, [src]);
-
-  return { size, failed };
-}
-
-function ImageCard({ item, cardRef, onActivate }: CollectionCardProps) {
-  const { ref: viewportRef, inView } = useInViewport();
-  const { imageUrl, loading } = useCollectionImage(item, inView);
-  const { size, failed } = useImageSize(imageUrl);
-
-  const mergedRef = useCallback(
-    (element: HTMLElement | null) => {
-      viewportRef(element);
-      cardRef(element);
-    },
-    [viewportRef, cardRef],
-  );
-
-  const showTextFallback = inView && !loading && (!imageUrl || failed);
-  const showLoading = inView && loading && !imageUrl;
-
   return (
-    <CollectionCardShell cardRef={mergedRef} item={item} onActivate={onActivate}>
-      {imageUrl && size ? (
-        <div className="relative border border-border bg-bg transition-colors group-focus-within:border-fg/30 group-hover:border-fg/30">
-          <div className="relative" style={{ aspectRatio: `${size.width} / ${size.height}` }}>
+    <CollectionCardShell cardRef={cardRef} item={item} onActivate={onActivate}>
+      <div className="relative border border-border bg-bg transition-colors group-focus-within:border-fg/30 group-hover:border-fg/30">
+        <div
+          className="relative bg-fg/3"
+          style={{ aspectRatio: `${image.width} / ${image.height}` }}
+        >
+          {status === "failed" ? null : (
             <img
               alt=""
-              className="block h-auto w-full"
+              className={`block size-full object-cover transition-opacity duration-300 ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
               decoding="async"
-              height={size.height}
-              src={imageUrl}
+              height={image.height}
+              loading="lazy"
+              onError={() => setStatus("failed")}
+              onLoad={() => setStatus("loaded")}
+              ref={imageRef}
+              src={src}
               style={{
                 maskImage: imageBottomMask(),
                 WebkitMaskImage: imageBottomMask(),
               }}
-              width={size.width}
+              width={image.width}
             />
-            <ImageActions imageUrl={imageUrl} itemId={item.id} />
-          </div>
-          <ImageOverlay item={item} />
-          {item.title || item.tags.length > 0 ? (
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-1 bg-linear-to-t from-bg from-25% via-bg/90 to-transparent"
-              style={{ height: `calc(${IMAGE_BOTTOM_FADE} + ${IMAGE_TEXT_OVERLAP} + 2.5rem)` }}
-            />
-          ) : null}
+          )}
+          {status === "loaded" ? <ImageActions imageUrl={image.url} itemId={item.id} /> : null}
         </div>
-      ) : showTextFallback ? (
-        <div className="border border-border p-3 transition-colors group-focus-within:border-fg/30 group-hover:border-fg/30">
-          <CardText item={item} />
-        </div>
-      ) : showLoading ? (
-        <div className="flex min-h-16 items-center justify-center border border-border bg-fg/3 px-3 py-6">
-          <span className="text-[0.6875rem] text-muted">loading preview...</span>
-        </div>
-      ) : (
-        <div className="min-h-16 border border-border bg-fg/3" />
-      )}
+        <ImageOverlay item={item} />
+        {item.title || item.tags.length > 0 ? (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-1 bg-linear-to-t from-bg from-25% via-bg/90 to-transparent"
+            style={{ height: `calc(${IMAGE_BOTTOM_FADE} + ${IMAGE_TEXT_OVERLAP} + 2.5rem)` }}
+          />
+        ) : null}
+      </div>
     </CollectionCardShell>
   );
 }
@@ -412,8 +248,8 @@ function TextCard({ item, cardRef, onActivate }: CollectionCardProps) {
 }
 
 export function CollectionCard(props: CollectionCardProps) {
-  if (shouldRenderImageCard(props.item)) {
-    return <ImageCard {...props} />;
+  if (props.item.image) {
+    return <ImageCard {...props} image={props.item.image} />;
   }
 
   return <TextCard {...props} />;
