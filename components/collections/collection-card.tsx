@@ -204,6 +204,9 @@ function ImageCard({
           className="relative bg-fg/3"
           style={{ aspectRatio: `${image.width} / ${image.height}` }}
         >
+          {status === "loading" ? (
+            <div aria-hidden className="absolute inset-0 animate-pulse bg-fg/6" />
+          ) : null}
           {status === "failed" ? null : (
             <img
               alt=""
